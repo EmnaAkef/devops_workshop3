@@ -1,0 +1,3 @@
+# Fichiers de données et de logs à ignorer
+gitea/data/
+woodpecker/data/
