@@ -1,0 +1,12 @@
+pipeline:
+  build:
+    image: docker:24.0
+    commands:
+      - docker build -t 192.168.56.1:5000/sample-service:${CI_COMMIT_SHA} .
+      - docker push 192.168.56.1:5000/sample-service:${CI_COMMIT_SHA}
+
+  deploy:
+    image: docker/compose:1.29.2
+    commands:
+      - docker pull 192.168.56.1:5000/sample-service:${CI_COMMIT_SHA}
+      - docker compose -f docker-compose.yml up -d
